@@ -60,4 +60,13 @@
       background-color: var(--color-acento-tenue);
     }
   }
+  .boton--peligro {
+    border-color: currentcolor;
+    background-color: transparent;
+    color: var(--color-acento);
+
+    &:hover {
+      background-color: var(--color-acento-tenue);
+    }
+  }
 }

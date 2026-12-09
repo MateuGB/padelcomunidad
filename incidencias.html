@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incidencias· Pádel Las Adelfas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__interior contenedor">
+      <a class="cabecera__marca" href="index.html">Pádel Las Adelfas</a>
+      <nav class="menu" aria-label="Principal">
+        <ul class="menu__lista">
+          <li><a class="menu__enlace" href="index.html">Turnos</a></li>
+          <li><a class="menu__enlace" href="mis-turnos.html">Mis turnos</a></li>
+          <li><a class="menu__enlace" href="normas.html">Normas</a></li>
+          <li><a class="menu__enlace" href="incidencias.html" aria-current="page">Incidencias</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <h1>Incidencias</h1>
+    <br>
+    <form action="incidencias.html">
+      <div>
+        <h2>Tipo de incidencia</h2>
+        <br>
+      <fieldset>
+        <legend>Estado de pista</legend>
+        <label><input type="radio" name="estado" value="0"> Bueno</label>
+        <label><input type="radio" name="estado" value="1"> Malo</label>
+      </fieldset>
+      <br>
+      <fieldset>
+        <legend>Iluminacion</legend>
+        <label><input type="radio" name="iluminacion" value="0"> Buena</label>
+        <label><input type="radio" name="iluminacion" value="1"> Mala</label>
+        <label><input type="radio" name="iluminacion" value="1"> Nula</label>
+      </fieldset>
+      <br>
+      <fieldset>
+        <legend>Reserva</legend>
+        <label><input type="radio" name="reserva" value="0">Si</label>
+        <label><input type="radio" name="reserva" value="1">No</label>
+      </fieldset>
+      <br>
+      <fieldset>
+        <legend>Queja de convivencia</legend>
+        <label><input type="radio" name="queja" value="0">Si</label>
+        <label><input type="radio" name="queja" value="1">No</label>
+      </fieldset>
+      </div>
+      <div>
+        <br>
+        <fieldset>
+          <legend>Pista afectada</legend>
+          <input type="text" name="pistaAfectada">
+      </fieldset>
+      </div>
+      <br>
+      <div>
+        <fieldset>
+          <legend>Fecha</legend>
+          <input type="date" name="fecha">
+        </fieldset>
+      </div>
+      <br>
+      <div>
+        <fieldset>
+          <legend>Descripcion</legend>
+          <textarea name="areaTexto"></textarea>
+        </fieldset>
+      </div>
+      <br>
+      <div>
+        <fieldset>
+          <legend>Email</legend>
+          <input type="email" name="correo">
+        </fieldset>
+      </div>
+      <br>
+      <div>
+        <fieldset>
+          <legend>Privacidad</legend>
+          <input type="checkbox" name="correo" id="chx" required>
+          <label for="chx">Aceptar privacidad del sitio web</label>
+        </fieldset>
+      </div>
+      <input type="submit" class="boton boton--bloque" name="enviar" value="enviar">
+      <br>
+      <input type="reset" class ="boton boton--peligro">
+    </form>
+  </main>
+
+  <footer class="pie">
+    <div class="pie__interior contenedor">
+      <address class="pie__datos">
+        Comunidad de Propietarios Urbanización Las Adelfas · CIF H-00000012<br>
+        Paseo de Las Adelfas, 12 · 00000 Localidad Ficticia<br>
+        <a href="mailto:administracion@lasadelfas.example">administracion@lasadelfas.example</a>
+      </address>
+      <nav aria-label="Legal">
+        <ul class="pie__enlaces">
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="privacidad.html">Privacidad</a></li>
+          <li><a href="normas.html">Normas de uso</a></li>
+        </ul>
+      </nav>
+      <p class="pie__nota"><small>Proyecto académico ficticio · DIW 0615 · 2.º DAW</small></p>
+    </div>
+  </footer>
+</body>
+</html>
