@@ -6,11 +6,13 @@
 @use "../abstracts" as *;
 
 @layer layout {
+  // Móvil: 24 px a cada lado (con 16 px, <main> ocupaba el 86,8 % a 390 px).
+  // Desde md: margen ancho (antes empezaba en lg).
   .contenedor {
-    inline-size: min(100% - 2 * var(--espacio-s), 75rem);
+    inline-size: min(100% - 2 * var(--espacio-m), 75rem);
     margin-inline: auto;
 
-    @include desde("lg") {
+    @include desde("md") {
       inline-size: min(100% - 2 * var(--espacio-xl), 75rem);
     }
   }

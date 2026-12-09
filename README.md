@@ -56,3 +56,30 @@ docs/                  Ficha de caso, decisiones de diseño, registro de licenci
 ## Commits
 
 Un commit al final de cada sesión: `S01: tokens de color del caso 07`.
+
+## Mediciones de `<main>`
+
+Porcentaje de la superficie visible que ocupa `<main>` (objetivo: entre el 50 % y el 85 %). Medido en el modo de dispositivo de Chrome, recargando sin hacer scroll y con el script del enunciado.
+
+| Página | Viewport | `<main>` | Captura |
+| --- | --- | --- | --- |
+| Turnos | 390 × 844 | 83,0 % | [index-390.png](docs/medidas/index-390.png) |
+| Turnos | 768 × 1024 | 65,4 % | [index-768.png](docs/medidas/index-768.png) |
+| Turnos | 1440 × 900 | 59,4 % | [index-1440.png](docs/medidas/index-1440.png) |
+| Confirmar reserva | 390 × 844 | 82,6 % | [reserva-390.png](docs/medidas/reserva-390.png) |
+| Confirmar reserva | 768 × 1024 | 65,4 % | [reserva-768.png](docs/medidas/reserva-768.png) |
+| Confirmar reserva | 1440 × 900 | 59,4 % | [reserva-1440.png](docs/medidas/reserva-1440.png) |
+
+Las dos páginas dan casi lo mismo porque su contenido llega hasta el borde inferior de la ventana: lo que cambia entre tamaños es solo lo que ocupan la cabecera y los márgenes laterales. La pequeña diferencia a 390 px (83,0 % frente a 82,6 %) se debe a que en Confirmar reserva `<main>` termina justo en el borde inferior, y unos píxeles de diferencia en cómo se dibuja la letra lo dejan dentro o fuera de la ventana.
+
+**Corrección en el diseño.** La primera medida a 390 px daba **86,8 %**: con 16 px de margen lateral el contenido llegaba casi al borde. Subí el margen del `.contenedor` en móvil a 24 px (`--espacio-m`) y adelanté el margen ancho de `lg` a `md`. Resultado: 83,0 % a 390 px y 65,4 % a 768 px.
+
+**Nota crítica sobre la barra fija.** A 390 px el script cuenta como visible la franja de `<main>` que queda debajo de la barra inferior (61 px: 44 px de objetivo táctil + 2 × 8 px de relleno + 1 px de borde). Si se resta esa franja, el valor real a 390 × 844 es **76,7 %** en las dos páginas, que sigue dentro del rango. En 768 y 1440 px el menú está en la cabecera y no tapa nada, así que la medida es la real.
+
+## Conflicto de cascada de la Fase 3
+
+**Margen de los `<li>` del menú.** La capa `base` separa los elementos de las listas con `li + li { margin-block-start: … }`, especificidad **(0,0,2)**. En el menú inferior esos márgenes descuadran las tres celdas de la rejilla, así que la capa `layout` los anula con `.menu__lista > li { margin: 0; }`, especificidad **(0,1,1)**.
+
+Aquí gana `layout`, pero **no por especificidad**: `@layer reset, tokens, base, layout, components, utilities;` declara `layout` después de `base`, y entre capas gana la última declarada, sea cual sea la especificidad. Aunque la regla de `layout` fuese `li { margin: 0 }` (0,0,1), seguiría ganando a (0,0,2). Por eso no hace falta `!important`.
+
+**Dentro de la misma capa sí decide la especificidad y el orden.** En `_lectura.scss`, desde `lg`, `.lectura > *` (0,1,0) manda a todos los hijos a ocupar las dos columnas, y `.lectura__indice` (0,1,0) lleva el índice a la columna 1. Empatan en capa y en especificidad, así que gana la que aparece después en el CSS compilado: `.lectura__indice`.
