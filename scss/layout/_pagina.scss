@@ -17,5 +17,13 @@
 
     // dvh: en móvil descuenta las barras del navegador que aparecen y desaparecen
     min-block-size: 100dvh;
+
+    // Móvil: hueco al final para que la barra fija no tape el pie
+    padding-block-end: var(--altura-menu);
+
+    // Desde md el menú vuelve a la cabecera: ya no hace falta el hueco
+    @include desde("md") {
+      padding-block-end: 0;
+    }
   }
 }
