@@ -212,6 +212,7 @@
     --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
     display: grid;
     grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
     min-block-size: 100dvh;
     padding-block-end: var(--altura-menu);
   }
@@ -332,6 +333,7 @@
   }
   .pie__datos {
     font-style: normal;
+    overflow-wrap: anywhere;
   }
   .pie__enlaces {
     display: flex;
@@ -352,6 +354,12 @@
     border: 2px dashed var(--color-borde-control);
     border-radius: var(--radio-control);
     color: var(--color-texto-suave);
+  }
+}
+@layer layout {
+  .desplazable {
+    overflow-x: auto;
+    margin-block: var(--espacio-s);
   }
 }
 @layer components {

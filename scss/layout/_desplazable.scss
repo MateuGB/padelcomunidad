@@ -1,0 +1,16 @@
+// =============================================================
+// DESPLAZABLE  (caja con desplazamiento horizontal propio)
+// Una tabla no se puede estrechar por debajo de su contenido.
+// En vez de desbordar la página, se desplaza DENTRO de su caja.
+//   <div class="desplazable" role="region" aria-label="…" tabindex="0">
+// tabindex="0" → se puede desplazar con el teclado (flechas)
+// role + aria-label → el lector de pantalla anuncia su nombre
+// =============================================================
+@use "../abstracts" as *;
+
+@layer layout {
+  .desplazable {
+    overflow-x: auto;
+    margin-block: var(--espacio-s);
+  }
+}

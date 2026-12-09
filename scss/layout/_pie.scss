@@ -16,8 +16,11 @@
   }
 
   // <address> sin la cursiva que le pone el navegador
+  // overflow-wrap: anywhere → el correo largo (sin espacios) puede partirse
+  // en cualquier punto en lugar de desbordar la página a 360 px
   .pie__datos {
     font-style: normal;
+    overflow-wrap: anywhere;
   }
 
   .pie__enlaces {

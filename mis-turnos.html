@@ -26,35 +26,37 @@
     <h1>Mis turnos</h1>
     <p>Puedes cancelar un turno hasta 2 horas antes de que empiece. Así queda libre para otros vecinos.</p>
 
-    <table>
-      <caption>Reservas de la vivienda 3º B</caption>
-      <thead>
-        <tr>
-          <th scope="col">Fecha</th>
-          <th scope="col">Hora</th>
-          <th scope="col">Pista</th>
-          <th scope="col">Acción</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Jue 19/11/2026</td>
-          <td>18:00 – 19:30</td>
-          <td>Central</td>
-          <td>
-            <button class="boton boton--secundario" type="button">Cancelar<span class="visualmente-oculto"> la reserva del 19 de noviembre</span></button>
-          </td>
-        </tr>
-        <tr>
-          <td>Sáb 21/11/2026</td>
-          <td>10:30 – 12:00</td>
-          <td>Norte</td>
-          <td>
-            <button class="boton boton--secundario" type="button">Cancelar<span class="visualmente-oculto"> la reserva del 21 de noviembre</span></button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="desplazable" role="region" aria-label="Tabla de mis reservas" tabindex="0">
+      <table>
+        <caption>Reservas de la vivienda 3º B</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Hora</th>
+            <th scope="col">Pista</th>
+            <th scope="col">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Jue 19/11/2026</td>
+            <td>18:00 – 19:30</td>
+            <td>Central</td>
+            <td>
+              <button class="boton boton--secundario" type="button">Cancelar<span class="visualmente-oculto"> la reserva del 19 de noviembre</span></button>
+            </td>
+          </tr>
+          <tr>
+            <td>Sáb 21/11/2026</td>
+            <td>10:30 – 12:00</td>
+            <td>Norte</td>
+            <td>
+              <button class="boton boton--secundario" type="button">Cancelar<span class="visualmente-oculto"> la reserva del 21 de noviembre</span></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <p>
       <a class="boton boton--bloque" href="index.html">Reservar otro turno</a>

@@ -15,6 +15,11 @@
     display: grid;
     grid-template-rows: auto 1fr auto;
 
+    // Una sola columna que puede encoger hasta 0: sin esto, la columna
+    // implícita crece hasta el ancho mínimo de su contenido (la tabla de
+    // Mis turnos) y la página se desborda aunque la tabla esté en .desplazable.
+    grid-template-columns: minmax(0, 1fr);
+
     // dvh: en móvil descuenta las barras del navegador que aparecen y desaparecen
     min-block-size: 100dvh;
 
