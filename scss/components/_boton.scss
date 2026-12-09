@@ -60,13 +60,15 @@
       background-color: var(--color-acento-tenue);
     }
   }
+
+  // Acción destructiva (borrar el formulario): color de peligro, no de acento
   .boton--peligro {
     border-color: currentcolor;
     background-color: transparent;
-    color: var(--color-acento);
+    color: var(--color-peligro);
 
     &:hover {
-      background-color: var(--color-acento-tenue);
+      background-color: var(--color-error-tenue);
     }
   }
 }

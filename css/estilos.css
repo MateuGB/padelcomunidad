@@ -17,6 +17,8 @@
     --color-error: light-dark(#b7191c, #ff998d);
     --color-error-tenue: light-dark(#ffece8, #4d0000);
     --color-foco: light-dark(#9f366c, #ea7aae);
+    --color-peligro: light-dark(#b7191c, #ff998d);
+    --color-sobre-peligro: light-dark(#fff, #0f172a);
     --paso-menos-1: clamp(0.8333rem, 0.8298rem + 0.016vw, 0.844rem);
     --paso-0: clamp(1rem, 0.9583rem + 0.185vw, 1.125rem);
     --paso-1: clamp(1.2rem, 1.1001rem + 0.444vw, 1.4996rem);
@@ -187,6 +189,23 @@
   label {
     font-weight: 600;
   }
+  textarea {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    display: block;
+    inline-size: 100%;
+    margin-block-start: var(--espacio-3xs);
+    padding: var(--espacio-2xs) var(--espacio-xs);
+    border: 1px solid var(--color-borde-control);
+    border-radius: var(--radio-control);
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+    font: inherit;
+  }
+  textarea:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
   input:where(:not([type=radio], [type=checkbox])),
   select {
     min-block-size: 2.75rem;
@@ -285,8 +304,8 @@
   }
   .menu__lista {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--espacio-2xs);
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: var(--espacio-3xs);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -308,9 +327,15 @@
     align-items: center;
     justify-content: center;
     block-size: 100%;
-    padding-inline: var(--espacio-2xs);
+    font-size: var(--paso-menos-1);
     text-align: center;
     text-decoration: none;
+  }
+  @media (min-width: 48em) {
+    .menu__enlace {
+      padding-inline: var(--espacio-2xs);
+      font-size: inherit;
+    }
   }
   .menu__enlace:hover {
     text-decoration: underline;
@@ -477,6 +502,14 @@
   }
   .boton--secundario:hover {
     background-color: var(--color-acento-tenue);
+  }
+  .boton--peligro {
+    border-color: currentcolor;
+    background-color: transparent;
+    color: var(--color-peligro);
+  }
+  .boton--peligro:hover {
+    background-color: var(--color-error-tenue);
   }
 }
 @layer components {

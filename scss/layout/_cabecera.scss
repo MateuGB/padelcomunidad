@@ -69,11 +69,12 @@
     }
   }
 
-  // Móvil: tres columnas iguales, una por enlace
+  // Móvil: columnas iguales, una por enlace. auto-fit crea tantas como
+  // enlaces haya (eran 3; con Incidencias son 4) sin tocar el CSS.
   .menu__lista {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--espacio-2xs);
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: var(--espacio-3xs);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -99,9 +100,18 @@
     align-items: center;
     justify-content: center;
     block-size: 100%;
-    padding-inline: var(--espacio-2xs);
+
+    // Móvil: con 4 enlaces, letra un paso menor y sin relleno lateral para
+    // que cada texto quepa en UNA línea. Si se partiera en dos, la barra
+    // superaría --altura-menu y taparía el final del pie.
+    font-size: var(--paso-menos-1);
     text-align: center;
     text-decoration: none;
+
+    @include desde("md") {
+      padding-inline: var(--espacio-2xs);
+      font-size: inherit;
+    }
 
     &:hover {
       text-decoration: underline;
