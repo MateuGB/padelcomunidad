@@ -1,0 +1,48 @@
+// =============================================================
+// PÁGINAS DE LECTURA  (normas, aviso legal, privacidad)
+// Móvil: una columna, el índice ENCIMA del texto.
+// Desde lg: índice en una columna lateral de ancho fijo y fijo al
+// hacer scroll; el texto, a la derecha.
+// Desde xl: el índice se ensancha (sobra espacio y los títulos
+// largos dejan de partirse en varias líneas).
+// =============================================================
+@use "../abstracts" as *;
+
+@layer layout {
+  .lectura {
+    display: grid;
+    gap: var(--espacio-m);
+
+    @include desde("lg") {
+      grid-template-columns: 15rem minmax(0, 1fr);
+      column-gap: var(--espacio-xl);
+
+      // Título e introducción ocupan las dos columnas
+      > * {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @include desde("xl") {
+      grid-template-columns: 19rem minmax(0, 1fr);
+    }
+  }
+
+  .lectura__indice {
+    @include desde("lg") {
+      grid-column: 1;
+      align-self: start;
+      position: sticky;
+      inset-block-start: var(--espacio-m);
+    }
+  }
+
+  .lectura__cuerpo {
+    display: grid;
+    gap: var(--espacio-m);
+
+    @include desde("lg") {
+      grid-column: 2;
+    }
+  }
+}

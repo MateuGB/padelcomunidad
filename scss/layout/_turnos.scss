@@ -1,0 +1,24 @@
+// =============================================================
+// LISTA DE TURNOS  (rejilla intrínseca, SIN breakpoints)
+// La propia rejilla decide cuántas columnas caben: 1 en móvil,
+// 2-3 en tablet, 4 en escritorio… sin ninguna media query.
+// =============================================================
+@use "../abstracts" as *;
+
+@layer layout {
+  .turnos__lista {
+    display: grid;
+    gap: var(--espacio-s);
+
+    // repeat(auto-fill, …) → crea tantas columnas como quepan.
+    // minmax(X, 1fr)        → cada columna mide al menos X y reparte lo que sobra.
+    // min(100%, 14rem)      → X es 14rem, salvo que el contenedor sea más
+    //   estrecho: entonces X es el 100 % del contenedor y queda una sola
+    //   columna que cabe entera.
+    // Si pusiera solo 14rem y el usuario ampliase el texto al 200 %,
+    //   14rem pasaría a valer 448 px: en un móvil de 360 px la columna
+    //   mínima sería más ancha que la pantalla y la lista se desbordaría
+    //   en horizontal. min() lo impide.
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  }
+}
