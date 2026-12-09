@@ -66,11 +66,11 @@ Porcentaje de la superficie visible que ocupa `<main>` (objetivo: entre el 50 % 
 | Turnos | 390 × 844 | 83,0 % | [index-390.png](docs/medidas/index-390.png) |
 | Turnos | 768 × 1024 | 65,4 % | [index-768.png](docs/medidas/index-768.png) |
 | Turnos | 1440 × 900 | 59,4 % | [index-1440.png](docs/medidas/index-1440.png) |
-| Confirmar reserva | 390 × 844 | 82,6 % | [reserva-390.png](docs/medidas/reserva-390.png) |
+| Confirmar reserva | 390 × 844 | 83,0 % | [reserva-390.png](docs/medidas/reserva-390.png) |
 | Confirmar reserva | 768 × 1024 | 65,4 % | [reserva-768.png](docs/medidas/reserva-768.png) |
 | Confirmar reserva | 1440 × 900 | 59,4 % | [reserva-1440.png](docs/medidas/reserva-1440.png) |
 
-Las dos páginas dan casi lo mismo porque su contenido llega hasta el borde inferior de la ventana: lo que cambia entre tamaños es solo lo que ocupan la cabecera y los márgenes laterales. La pequeña diferencia a 390 px (83,0 % frente a 82,6 %) se debe a que en Confirmar reserva `<main>` termina justo en el borde inferior, y unos píxeles de diferencia en cómo se dibuja la letra lo dejan dentro o fuera de la ventana.
+Las dos páginas dan lo mismo porque en los tres tamaños su contenido llega hasta el borde inferior de la ventana: lo que cambia entre tamaños es solo lo que ocupan la cabecera y los márgenes laterales.
 
 **Corrección en el diseño.** La primera medida a 390 px daba **86,8 %**: con 16 px de margen lateral el contenido llegaba casi al borde. Subí el margen del `.contenedor` en móvil a 24 px (`--espacio-m`) y adelanté el margen ancho de `lg` a `md`. Resultado: 83,0 % a 390 px y 65,4 % a 768 px.
 
