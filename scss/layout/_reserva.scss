@@ -1,0 +1,48 @@
+// =============================================================
+// CONFIRMAR RESERVA  (título · resumen · formulario)
+// Móvil: una columna, el resumen ENCIMA del formulario (se lee primero).
+// Desde lg: dos columnas; formulario a la izquierda (flexible, el
+// doble de ancho) y resumen a la derecha, fijo al hacer scroll.
+// El orden del HTML no cambia: solo la rejilla coloca cada pieza.
+// =============================================================
+@use "../abstracts" as *;
+
+@layer layout {
+  .reserva {
+    display: grid;
+    gap: var(--espacio-m);
+
+    // <main> es la fila 1fr de .pagina y se estira: sin esto, la rejilla
+    // repartiría el alto sobrante entre sus filas y abriría huecos enormes.
+    align-content: start;
+
+    @include desde("lg") {
+      grid-template-columns: 2fr minmax(18rem, 1fr);
+      gap: var(--espacio-m) var(--espacio-xl);
+    }
+  }
+
+  .reserva__titulo {
+    grid-column: 1 / -1;
+  }
+
+  .reserva__resumen {
+    @include desde("lg") {
+      grid-column: 2;
+      grid-row: 2;
+
+      // align-self: start → no se estira hasta el alto de la fila;
+      // si se estirase, sticky no tendría recorrido y no se quedaría fijo.
+      align-self: start;
+      position: sticky;
+      inset-block-start: var(--espacio-m);
+    }
+  }
+
+  .reserva__formulario {
+    @include desde("lg") {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+}

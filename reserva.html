@@ -22,24 +22,24 @@
     </div>
   </header>
 
-  <main id="contenido" class="contenedor">
-    <h1>Confirmar reserva</h1>
+  <main id="contenido" class="contenedor reserva">
+    <h1 class="reserva__titulo">Confirmar reserva</h1>
 
-    <form action="justificante.html" method="get">
-      <section aria-labelledby="resumen">
-        <h2 id="resumen">Turno elegido</h2>
-        <dl>
-          <dt>Fecha</dt>
-          <dd>Jueves, 19 de noviembre de 2026</dd>
-          <dt>Horario</dt>
-          <dd>18:00 – 19:30 (90 minutos)</dd>
-          <dt>Pista</dt>
-          <dd>Central</dd>
-          <dt>Vivienda</dt>
-          <dd>3º B</dd>
-        </dl>
-      </section>
+    <section class="reserva__resumen" aria-labelledby="resumen">
+      <h2 id="resumen">Turno elegido</h2>
+      <dl>
+        <dt>Fecha</dt>
+        <dd>Jueves, 19 de noviembre de 2026</dd>
+        <dt>Horario</dt>
+        <dd>18:00 – 19:30 (90 minutos)</dd>
+        <dt>Pista</dt>
+        <dd>Central</dd>
+        <dt>Vivienda</dt>
+        <dd>3º B</dd>
+      </dl>
+    </section>
 
+    <form class="reserva__formulario" action="justificante.html" method="get">
       <fieldset>
         <legend>¿Cuántos invitados no residentes vienen?</legend>
         <label><input type="radio" name="invitados" value="0" checked> Ninguno</label>
