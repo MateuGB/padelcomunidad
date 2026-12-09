@@ -1,0 +1,21 @@
+// =============================================================
+// REJILLA DE PÁGINA  (cabecera · contenido · pie)
+// Tres filas: cabecera y pie miden lo que su contenido; <main>
+// se queda con todo el alto que sobra (1fr). Así, en una página
+// corta, el pie queda pegado al borde inferior de la ventana.
+// =============================================================
+@use "../abstracts" as *;
+
+@layer layout {
+  .pagina {
+    // Alto de la barra de menú inferior en móvil: objetivo táctil
+    // (2,75 rem = 44 px) más el relleno de arriba y de abajo.
+    --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
+
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+
+    // dvh: en móvil descuenta las barras del navegador que aparecen y desaparecen
+    min-block-size: 100dvh;
+  }
+}

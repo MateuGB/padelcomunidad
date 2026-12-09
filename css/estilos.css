@@ -208,6 +208,14 @@
   }
 }
 @layer layout {
+  .pagina {
+    --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-block-size: 100dvh;
+  }
+}
+@layer layout {
   .contenedor {
     inline-size: min(100% - 2 * var(--espacio-s), 75rem);
     margin-inline: auto;
