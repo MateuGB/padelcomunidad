@@ -23,6 +23,10 @@
         "message": "@import está obsoleto en Sass: usa @use y @forward"
       }
     ],
+    "media-feature-name-disallowed-list": [
+      ["max-width"],
+      { "message": "Mobile-First: usa el mixin desde() y nunca max-width" }
+    ],
     "number-max-precision": 5,
     "scss/dollar-variable-empty-line-before": null,
     "max-line-length": null,
