@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Incidencias· Pádel Las Adelfas</title>
+  <title>Incidencias · Pádel Las Adelfas</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body class="pagina">
@@ -25,75 +25,54 @@
 
   <main id="contenido" class="contenedor">
     <h1>Incidencias</h1>
-    <br>
-    <form action="incidencias.html">
-      <div>
-        <h2>Tipo de incidencia</h2>
-        <br>
+    <p>Avísanos si algo no funciona en las pistas. Los campos marcados con * son obligatorios.</p>
+
+    <form action="incidencias.html" method="get">
       <fieldset>
-        <legend>Estado de pista</legend>
-        <label><input type="radio" name="estado" value="0"> Bueno</label>
-        <label><input type="radio" name="estado" value="1"> Malo</label>
+        <legend>¿Qué tipo de incidencia es? *</legend>
+        <label><input type="radio" name="tipo" value="pista" required> Estado de la pista</label>
+        <label><input type="radio" name="tipo" value="iluminacion"> Iluminación</label>
+        <label><input type="radio" name="tipo" value="reserva"> Problema con una reserva</label>
+        <label><input type="radio" name="tipo" value="convivencia"> Queja de convivencia</label>
       </fieldset>
-      <br>
-      <fieldset>
-        <legend>Iluminacion</legend>
-        <label><input type="radio" name="iluminacion" value="0"> Buena</label>
-        <label><input type="radio" name="iluminacion" value="1"> Mala</label>
-        <label><input type="radio" name="iluminacion" value="1"> Nula</label>
-      </fieldset>
-      <br>
-      <fieldset>
-        <legend>Reserva</legend>
-        <label><input type="radio" name="reserva" value="0">Si</label>
-        <label><input type="radio" name="reserva" value="1">No</label>
-      </fieldset>
-      <br>
-      <fieldset>
-        <legend>Queja de convivencia</legend>
-        <label><input type="radio" name="queja" value="0">Si</label>
-        <label><input type="radio" name="queja" value="1">No</label>
-      </fieldset>
-      </div>
-      <div>
-        <br>
-        <fieldset>
-          <legend>Pista afectada</legend>
-          <input type="text" name="pistaAfectada">
-      </fieldset>
-      </div>
-      <br>
-      <div>
-        <fieldset>
-          <legend>Fecha</legend>
-          <input type="date" name="fecha">
-        </fieldset>
-      </div>
-      <br>
-      <div>
-        <fieldset>
-          <legend>Descripcion</legend>
-          <textarea name="areaTexto"></textarea>
-        </fieldset>
-      </div>
-      <br>
-      <div>
-        <fieldset>
-          <legend>Email</legend>
-          <input type="email" name="correo">
-        </fieldset>
-      </div>
-      <br>
-      <div>
-        <fieldset>
-          <legend>Privacidad</legend>
-          <input type="checkbox" name="correo" id="chx" required>
-          <label for="chx">Aceptar privacidad del sitio web</label>
-        </fieldset>
-      </div>
-      <input type="submit" class="boton boton--bloque" name="enviar" value="enviar">
-      <br>
-      <input type="reset" class ="boton boton--peligro">
+
+      <p>
+        <label for="pista">Pista afectada</label>
+        <select id="pista" name="pista">
+          <option value="central">Pista Central</option>
+          <option value="norte">Pista Norte</option>
+          <option value="ninguna">Ninguna en concreto</option>
+        </select>
+      </p>
+
+      <p>
+        <label for="fecha">Fecha en que ocurrió</label>
+        <input id="fecha" name="fecha" type="date">
+      </p>
+
+      <p>
+        <label for="descripcion">Describe lo que ha pasado *</label>
+        <textarea id="descripcion" name="descripcion" rows="5" required></textarea>
+      </p>
+
+      <p>
+        <label for="correo">Correo para avisarte (opcional)</label>
+        <input id="correo" name="correo" type="email" autocomplete="email">
+      </p>
+
+      <p>
+        <label>
+          <input type="checkbox" name="privacidad" required>
+          He leído la <a href="privacidad.html#apartado-8">política de privacidad</a> *
+        </label>
+      </p>
+
+      <p>
+        <button class="boton boton--bloque" type="submit">Enviar incidencia</button>
+      </p>
+      <p>
+        <button class="boton boton--peligro boton--bloque" type="reset">Borrar el formulario</button>
+      </p>
     </form>
   </main>
 

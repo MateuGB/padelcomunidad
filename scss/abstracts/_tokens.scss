@@ -87,6 +87,8 @@ $pares-contraste: (
   ("exito", "exito-tenue", 4.5),
   ("error", "error-tenue", 4.5),
   ("error", "superficie", 4.5),
+  // Mensaje .campo__error: aparece sobre el fondo de la página
+  ("error", "fondo", 4.5),
   // Texto del aviso de pago sobre el fondo de cada variante
   ("texto", "acento-tenue", 4.5),
   ("texto", "exito-tenue", 4.5),
