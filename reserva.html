@@ -41,11 +41,11 @@
     </section>
 
     <form class="reserva__formulario" action="justificante.html" method="get">
-      <fieldset>
+      <fieldset class="invitados">
         <legend>¿Cuántos invitados no residentes vienen?</legend>
-        <label><input type="radio" name="invitados" value="0" checked> Ninguno</label>
-        <label><input type="radio" name="invitados" value="1"> 1 invitado (2,50 €)</label>
-        <label><input type="radio" name="invitados" value="2"> 2 invitados (5,00 €)</label>
+        <label class="invitados__opcion"><input id="invitados-0" type="radio" name="invitados" value="0" checked> Ninguno</label>
+        <label class="invitados__opcion"><input id="invitados-1" type="radio" name="invitados" value="1"> 1 invitado</label>
+        <label class="invitados__opcion"><input id="invitados-2" type="radio" name="invitados" value="2"> 2 invitados</label>
       </fieldset>
 
       <section class="aviso aviso--pendiente" aria-labelledby="aviso-pago">
@@ -53,12 +53,13 @@
         <p class="aviso__texto">Cada invitado no residente paga 2,50 € (máximo 2 por reserva). Envía un Bizum al <strong>600 000 000</strong> antes de jugar con el concepto <code>PADEL 3ºB 19/11</code>. Si no vienen invitados, no hay que pagar nada.</p>
       </section>
 
-      <p>
+      <div class="campo">
         <label>
           <input type="checkbox" name="acepto-normas" required>
           He leído y acepto las <a href="normas.html">normas de uso</a> de las pistas
         </label>
-      </p>
+        <p class="campo__error">⚠ Marca la casilla para aceptar las normas antes de confirmar.</p>
+      </div>
 
       <p>
         <button class="boton boton--bloque" type="submit">Confirmar reserva</button>

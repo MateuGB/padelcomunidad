@@ -28,10 +28,11 @@
     <p>Elige el día, la pista y el turno de 90 minutos. Las pistas abren de 09:00 a 23:00.</p>
 
     <form action="reserva.html" method="get">
-      <p>
+      <div class="campo">
         <label for="fecha">Fecha</label>
-        <input id="fecha" name="fecha" type="date" value="2026-11-19" required>
-      </p>
+        <input id="fecha" name="fecha" type="date" required>
+        <p class="campo__error">⚠ Elige una fecha para ver los turnos.</p>
+      </div>
 
       <fieldset>
         <legend>¿En qué pista quieres jugar?</legend>

@@ -1,0 +1,46 @@
+// =============================================================
+// COMPONENTE · OPCIONES DE INVITADOS  (Confirmar reserva)
+// -------------------------------------------------------------
+//   <fieldset class="invitados">
+//     <legend>¿Cuántos invitados no residentes vienen?</legend>
+//     <label class="invitados__opcion"><input type="radio" …> Ninguno</label>
+//   </fieldset>
+// Cada opción es una etiqueta-píldora con su radio visible:
+//   :has(:checked)       → fondo de acento + texto sobre acento; el radio
+//                          marcado sigue a la vista (no solo color)
+//   :has(:focus-visible) → el anillo va en la ETIQUETA: sobre el fondo de
+//                          acento, el anillo del radio (también de acento)
+//                          no se vería
+// =============================================================
+@use "../abstracts" as *;
+
+@layer components {
+  .invitados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2xs);
+  }
+
+  .invitados__opcion {
+    @include objetivo-tactil;
+
+    display: inline-flex;
+    gap: var(--espacio-2xs);
+    align-items: center;
+    padding-inline: var(--espacio-s);
+    border: 1px solid var(--color-borde-control);
+    border-radius: var(--radio-pildora);
+    background-color: var(--color-superficie);
+    cursor: pointer;
+  }
+
+  .invitados__opcion:has(:checked) {
+    border-color: var(--color-acento);
+    background-color: var(--color-acento);
+    color: var(--color-sobre-acento);
+  }
+
+  .invitados__opcion:has(:focus-visible) {
+    @include foco-visible;
+  }
+}

@@ -57,10 +57,6 @@
         background-color: var(--color-acento-tenue);
       }
 
-      &:focus-visible {
-        @include foco-visible;
-      }
-
       // Va después de :hover con la misma especificidad (0,2,0): gana
       &:disabled {
         border-style: dashed;

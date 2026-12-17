@@ -1,0 +1,28 @@
+// =============================================================
+// ESTADOS COMUNES DE LOS CONTROLES  (sin JavaScript)
+// Una sola regla por estado para todo el proyecto, en la capa base:
+//   :focus-visible → anillo de foco (solo con teclado, no al hacer clic)
+//   :disabled      → cursor de «no permitido»
+//   :user-invalid  → borde de error, pero solo DESPUÉS de que la persona
+//                    haya tocado el campo o intentado enviar (:invalid lo
+//                    marcaría nada más cargar la página)
+// Al vivir en base, pierden ante cualquier capa posterior que toque la
+// misma propiedad (layout, components…). Ver los conflictos del README.
+// El anillo usa --color-foco, que apunta al mismo primitivo que
+// --color-acento y tiene su par de contraste ≥ 3:1 en _tokens.scss.
+// =============================================================
+@use "../abstracts" as *;
+
+@layer base {
+  :focus-visible {
+    @include foco-visible;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  :user-invalid {
+    border-color: var(--color-error);
+  }
+}

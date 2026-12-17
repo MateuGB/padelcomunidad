@@ -47,10 +47,6 @@
     }
   }
 
-  :focus-visible {
-    @include foco-visible;
-  }
-
   code {
     font-family: var(--fuente-mono);
     font-size: 0.9em;
@@ -117,6 +113,9 @@
     font-weight: 600;
   }
 
+  // Los selectores de controles se quedan en (0,0,1) gracias a :where():
+  // así :user-invalid (0,1,0), en la misma capa, puede cambiar su borde.
+  // Con input[type="date"] (0,1,1) el borde rojo no aparecería nunca.
   textarea {
     @include objetivo-tactil;
 
@@ -130,9 +129,9 @@
     color: var(--color-texto);
     font: inherit;
 
+    // El cursor de :disabled viene de base/_estados.scss
     &:disabled {
       opacity: 0.6;
-      cursor: not-allowed;
     }
   }
 
@@ -152,7 +151,6 @@
 
     &:disabled {
       opacity: 0.6;
-      cursor: not-allowed;
     }
   }
 }
