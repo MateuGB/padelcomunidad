@@ -73,5 +73,54 @@
       --aviso-fondo: var(--color-error-tenue);
       --aviso-icono: "!";
     }
+
+    &__importe {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+// =============================================================
+// MÓDULO CONDICIONAL DE INVITADOS  (sin JavaScript)
+// -------------------------------------------------------------
+// El formulario reacciona al radio marcado con :has():
+//   0 invitados → no hay nada que pagar: el aviso desaparece
+//   n invitados → se ve solo el <output> del importe de n
+// Calcular el importe es programación: cada importe posible ya viene
+// escrito en el HTML (un <output for="invitados-n"> por opción) y el
+// CSS solo enseña el que corresponde.
+// Va en su propio bloque @layer components, FUERA del bloque de arriba:
+// dentro, Sass crearía la capa components.components.
+// -------------------------------------------------------------
+// ¿Qué genera el @for en css/estilos.css? Una regla por cada número de
+// invitados, de 1 a $invitados-max. Con mi ficha (máximo 2) son dos:
+//   .reserva__formulario:has(:where([name=invitados][value="1"]:checked)) .aviso__total--1 { display: inline; }
+//   .reserva__formulario:has(:where([name=invitados][value="2"]:checked)) .aviso__total--2 { display: inline; }
+// Si el máximo cambiase (p. ej. a 3), solo habría que cambiar
+// $invitados-max y añadir en el HTML el radio invitados-3 y su <output>
+// .aviso__total--3: el CSS se genera solo. Con un máximo de 2, como en
+// mi caso, $invitados-max vale 2 y no se generan reglas para el 3.
+// =============================================================
+
+// Máximo de invitados de mi ficha de caso (caso 12)
+$invitados-max: 2;
+
+@layer components {
+  // Sin invitados, no hay aviso. Solo dentro del formulario: en guia.html sigue visible.
+  .reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso {
+    display: none;
+  }
+
+  // Dentro del formulario, ningún importe se ve…
+  .reserva__formulario .aviso__total {
+    display: none;
+  }
+
+  // …salvo el de la opción marcada
+  @for $n from 1 through $invitados-max {
+    .reserva__formulario:has(:where([name="invitados"][value="#{$n}"]:checked)) .aviso__total--#{$n} {
+      display: inline;
+    }
   }
 }

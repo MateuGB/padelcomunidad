@@ -695,6 +695,24 @@
     --aviso-fondo: var(--color-error-tenue);
     --aviso-icono: "!";
   }
+  .aviso__importe {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+}
+@layer components {
+  .reserva__formulario:has(:where([name=invitados][value="0"]:checked)) .aviso {
+    display: none;
+  }
+  .reserva__formulario .aviso__total {
+    display: none;
+  }
+  .reserva__formulario:has(:where([name=invitados][value="1"]:checked)) .aviso__total--1 {
+    display: inline;
+  }
+  .reserva__formulario:has(:where([name=invitados][value="2"]:checked)) .aviso__total--2 {
+    display: inline;
+  }
 }
 @layer components {
   .campo {
