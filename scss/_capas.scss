@@ -5,4 +5,6 @@
 // Por eso nunca hace falta !important para que un componente
 // gane a un estilo base.
 // =============================================================
-@layer reset, tokens, base, layout, components, utilities;
+// impresion va después de components: las reglas del papel ganan a los
+// componentes y al tema sin !important (ver scss/themes/_impresion.scss).
+@layer reset, tokens, base, layout, components, impresion, utilities;

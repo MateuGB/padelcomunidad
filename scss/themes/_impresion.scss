@@ -1,0 +1,79 @@
+// =============================================================
+// HOJA DE IMPRESIÓN  (hoja alternativa para el medio print)
+// -------------------------------------------------------------
+// El Justificante se imprime o se guarda en PDF para enseñarlo en la
+// pista. En papel no se puede pulsar nada, no hay tema oscuro y la
+// tinta de color cuesta. Mismo HTML, otras reglas:
+//   · @page describe el papel y va FUERA de @layer (no compite en la cascada)
+//   · el resto va en @layer impresion, declarada después de components
+//     en _capas.scss: gana por capa, sin !important
+//   · solo se REDEFINEN TOKENS ($impresion en _tokens.scss): ningún
+//     componente cambia y ningún valor suelto sale de _tokens.scss
+// =============================================================
+@use "../abstracts" as *;
+
+@page {
+  size: a4; // en minúsculas por value-keyword-case de Stylelint (CSS no distingue)
+  margin: 15mm;
+}
+
+@layer impresion {
+  @media print {
+    // Tinta negra sobre blanco. color-scheme: light gana por capa a
+    // :where(:root:has([name="tema"][value="oscuro"]:checked)) de la capa
+    // tokens, y los --color-* de aquí sustituyen a los light-dark():
+    // con Oscuro marcado, el papel sale igual.
+    :root {
+      color-scheme: light;
+
+      @each $nombre, $valor in $impresion {
+        --color-#{$nombre}: #{$valor};
+      }
+    }
+
+    // Sin la rejilla de pantalla: con 100dvh el pie se iría al fondo de la
+    // hoja, y el hueco reservado para la barra inferior sería un blanco inútil
+    .pagina {
+      display: block;
+      min-block-size: auto;
+      padding-block-end: 0;
+    }
+
+    // Fuera lo que no se puede pulsar. El papel usa los estilos de móvil
+    // (un A4 mide unos 794 px) y .menu es fija: saldría impresa encima.
+    .salto,
+    .menu,
+    .tema,
+    .pie__enlaces,
+    .boton {
+      display: none;
+    }
+
+    // Sin fondos: ahorro de tinta y legibilidad
+    .cabecera,
+    .pie {
+      background: none;
+    }
+
+    // Enlaces en negro (si no, salen en el azul del navegador)…
+    a {
+      color: inherit;
+    }
+
+    // …y con su dirección escrita detrás, porque en papel no se pulsan.
+    // Se excluyen los anclas internas, los mailto (el correo ya se lee) y
+    // la marca. Especificidad: a (0,0,1) + :where(…) (0,0,0) + ::after
+    // (0,0,1) = (0,0,2).
+    a:where([href]:not([href^="#"], [href^="mailto:"], .cabecera__marca))::after {
+      content: " (" attr(href) ")";
+      overflow-wrap: anywhere;
+    }
+
+    // Nada partido: un dato del justificante no puede quedar entre dos hojas
+    dl,
+    table,
+    .aviso {
+      break-inside: avoid;
+    }
+  }
+}

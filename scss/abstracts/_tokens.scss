@@ -146,3 +146,28 @@ $radios: (
 $sombras: (
   "tarjeta": #{"0 1px 2px rgb(15 23 42 / 0.08), 0 4px 12px rgb(15 23 42 / 0.06)"},
 );
+
+// -------------------------------------------------------------
+// 7. PAPEL · Colores de la hoja de impresión (scss/themes/_impresion.scss)
+//    Mismas claves que $tema: al imprimir se redefinen los --color-*
+//    y ningún componente cambia. Negro sobre blanco, sin tinta de color.
+// -------------------------------------------------------------
+$impresion: (
+  "fondo": #fff,
+  "superficie": #fff,
+  "texto": #000,
+  "texto-suave": #000,
+  "borde": #000,
+  "borde-control": #000,
+  "acento": #000,
+  "acento-hover": #000,
+  "sobre-acento": #fff,
+  "acento-tenue": #fff,
+  "exito": #000,
+  "exito-tenue": #fff,
+  "error": #000,
+  "error-tenue": #fff,
+  "foco": #000,
+  "peligro": #000,
+  "sobre-peligro": #fff,
+);
