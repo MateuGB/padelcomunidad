@@ -34,7 +34,8 @@ scss/
 ├── tokens/            Convierte los tokens Sass en Custom Properties (:root) y gestiona el tema
 ├── base/              Reset y estilos de etiquetas HTML (sin clases)
 ├── layout/            Estructura de página (contenedor, rejillas)
-├── components/        Bloques BEM: botón (resuelto), turno (por hacer), guía
+├── components/        Bloques BEM: botón, turno, contador, aviso, campo, invitados, tema, ocupación, guía
+├── themes/            Hojas alternativas: _impresion.scss (medio print, capa impresion)
 └── utilities/         Clases de utilidad; única capa donde se permite !important
 css/estilos.css        Hoja compilada: la única que enlazan los HTML. No la edites a mano.
 guia.html              Guía de estilo viva
@@ -111,7 +112,7 @@ Stylelint rechaza el primero: `selector-max-specificity` está en (0,2,0) y (0,5
 | `.reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso { display: none }` | (0,2,0) | `layout` | pierde |
 | `.aviso { display: grid }` | (0,1,0) | `components` | **gana** |
 
-`_capas.scss` declara `@layer reset, tokens, base, layout, components, utilities;`: `components` va después de `layout` y entre capas gana la posterior **antes de mirar la especificidad**. Por eso la regla va en `_aviso.scss`, dentro de `components`: allí sí compite por especificidad, (0,2,0) contra (0,1,0), y gana.
+`_capas.scss` declara `@layer reset, tokens, base, layout, components, impresion, utilities;` (la capa `impresion` se añadió en el Paso 6 y no cambia nada aquí): `components` va después de `layout` y entre capas gana la posterior **antes de mirar la especificidad**. Por eso la regla va en `_aviso.scss`, dentro de `components`: allí sí compite por especificidad, (0,2,0) contra (0,1,0), y gana.
 
 **Experimento 2 · el orden.** En `_aviso.scss` puse el bucle `@for` antes de `.reserva__formulario .aviso__total { display: none }` y marqué 2 invitados: el aviso salía con «Importe:» y **ninguna cifra**.
 
@@ -121,3 +122,22 @@ Stylelint rechaza el primero: `selector-max-specificity` está en (0,2,0) y (0,5
 | `.reserva__formulario .aviso__total { display: none }` | (0,2,0) | `components` | gana si va después |
 
 Misma capa y misma especificidad: decide el **orden del código**, gana la última. Por eso primero se ocultan todos los importes y después el bucle enseña el de la opción marcada.
+
+### N.º 3 · Impresión frente al tema oscuro (Fase 4)
+
+Con *Oscuro* marcado, el Justificante se imprime igualmente en negro sobre blanco. Se enfrentan dos reglas sobre el mismo elemento (`<html>`) y las mismas propiedades:
+
+| Selector | Qué declara | Especificidad | Capa | Resultado al imprimir |
+| --- | --- | --- | --- | --- |
+| `:where(:root:has([name="tema"][value="oscuro"]:checked))` | `color-scheme: dark` | (0,0,0) | `tokens` | pierde |
+| `:root` (dentro de `@media print`) | `color-scheme: light` y `--color-texto: #000`, `--color-fondo: #fff`… | (0,1,0) | `impresion` | **gana** |
+
+Gana `:root` de `impresion`, pero **no por su especificidad**: están en capas distintas, y `impresion` va declarada después de `tokens` (y de `components`), así que gana sin mirar la especificidad. Aunque el selector del tema oscuro no llevase `:where()` y valiese (0,4,0), seguiría perdiendo. Además, al imprimir no basta con `color-scheme: light`: la hoja **redefine los tokens** `--color-*` con los valores de `$impresion`. Los `light-dark()` de la capa `tokens` quedan sustituidos por negro y blanco, y como todos los componentes leen `var(--color-…)`, ninguno tiene que cambiar.
+
+Los milímetros de `@page { margin: 15mm }` no dieron problemas: `.stylelintrc.json` no limita las unidades, así que no hizo falta añadir `mm`. Solo hubo que escribir `size: a4` en minúsculas por la regla `value-keyword-case` (CSS no distingue mayúsculas en las palabras clave).
+
+## Estilos en línea
+
+El único `style=""` de las páginas es el de la barra de ocupación de Mis turnos: `<span class="ocupacion" style="--ocupacion: 75%">3 de 4 plazas</span>` (y las muestras de color de `guia.html`, que funcionan igual). Es legítimo porque **pasa un dato, no un aspecto**: cada reserva tiene una ocupación distinta, y ese valor no puede vivir en la hoja de estilos, igual que la fecha o la pista de cada fila viven en el HTML. Cómo se pinta la barra (alto, borde, colores del tema, degradado) sigue en `components/_ocupacion.scss`, y `var(--ocupacion, 0%)` deja la barra vacía si una fila no trae el dato.
+
+Escribir `style="width: 75%; background: …"` sería meter el **diseño** en el HTML: un estilo en línea gana a todas las capas, así que no respetaría el tema oscuro ni la hoja de impresión, no pasaría por Stylelint ni por el verificador de contraste, y cambiar el color o el alto de la barra obligaría a tocar cada fila de cada página en lugar de un solo componente.
