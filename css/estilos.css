@@ -389,6 +389,7 @@
 }
 @layer layout {
   .desplazable {
+    position: relative;
     overflow-x: auto;
     margin-block: var(--espacio-s);
   }
@@ -801,6 +802,21 @@
   .tema__opcion:has(:focus-visible) {
     outline: 3px solid var(--color-foco);
     outline-offset: 2px;
+  }
+}
+@layer components {
+  .ocupacion {
+    display: grid;
+    gap: var(--espacio-3xs);
+    min-inline-size: 12ch;
+    font-size: var(--paso-menos-1);
+  }
+  .ocupacion::before {
+    content: "";
+    block-size: var(--espacio-2xs);
+    border: 1px solid var(--color-borde-control);
+    border-radius: var(--radio-pildora);
+    background-image: linear-gradient(to right, var(--color-acento) var(--ocupacion, 0%), var(--color-superficie) var(--ocupacion, 0%));
   }
 }
 @layer components {

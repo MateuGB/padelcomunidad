@@ -1,0 +1,42 @@
+// =============================================================
+// COMPONENTE · BARRA DE OCUPACIÓN  (Mis turnos)
+// -------------------------------------------------------------
+// Un partido de pádel es de 4 jugadores. Cada reserva muestra cuántas
+// plazas están cubiertas. El valor cambia en cada fila, así que no vive
+// en la hoja: llega desde el HTML como una Custom Property en línea.
+//   <span class="ocupacion" style="--ocupacion: 75%">3 de 4 plazas</span>
+// Es el ÚNICO style="" permitido en las páginas: pasa un DATO, no un
+// aspecto (igual que las muestras de color de guia.html).
+// El texto siempre dice la ocupación: la barra no va sola.
+// =============================================================
+@use "../abstracts" as *;
+
+@layer components {
+  // Barra encima y texto debajo. El ancho mínimo en ch impide que la
+  // columna de la tabla se aplaste y la barra quede ilegible.
+  .ocupacion {
+    display: grid;
+    gap: var(--espacio-3xs);
+    min-inline-size: 12ch;
+    font-size: var(--paso-menos-1);
+  }
+
+  // La barra: acento hasta el porcentaje y superficie en el resto, con
+  // un corte seco (las dos paradas en el mismo punto).
+  // var(--ocupacion, 0%) → valor de reserva: si una fila no trae el dato,
+  // la barra sale vacía en lugar de romperse.
+  // Borde con --color-borde-control: ≥ 3:1 sobre la superficie (WCAG 1.4.11),
+  // así se ve el límite de la barra aunque esté vacía.
+  .ocupacion::before {
+    content: "";
+    block-size: var(--espacio-2xs);
+    border: 1px solid var(--color-borde-control);
+    border-radius: var(--radio-pildora);
+    background-image:
+      linear-gradient(
+        to right,
+        var(--color-acento) var(--ocupacion, 0%),
+        var(--color-superficie) var(--ocupacion, 0%)
+      );
+  }
+}

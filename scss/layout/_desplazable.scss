@@ -10,6 +10,12 @@
 
 @layer layout {
   .desplazable {
+    // position: relative → es el bloque contenedor de lo que va dentro con
+    // position: absolute (el texto .visualmente-oculto de los botones
+    // Cancelar). Sin esto, ese texto se coloca respecto a la página, escapa
+    // del recorte de overflow y, con la columna Ocupación, la desbordaba
+    // a 360 px (446 px de ancho).
+    position: relative;
     overflow-x: auto;
     margin-block: var(--espacio-s);
   }
