@@ -61,14 +61,16 @@ Un commit al final de cada sesión: `S01: tokens de color del caso 07`.
 
 Porcentaje de la superficie visible que ocupa `<main>` (objetivo: entre el 50 % y el 85 %). Medido en el modo de dispositivo de Chrome, recargando sin hacer scroll y con el script del enunciado.
 
-| Página | Viewport | `<main>` | Captura |
-| --- | --- | --- | --- |
-| Turnos | 390 × 844 | 83,0 % | [index-390.png](docs/medidas/index-390.png) |
-| Turnos | 768 × 1024 | 65,4 % | [index-768.png](docs/medidas/index-768.png) |
-| Turnos | 1440 × 900 | 59,4 % | [index-1440.png](docs/medidas/index-1440.png) |
-| Confirmar reserva | 390 × 844 | 83,0 % | [reserva-390.png](docs/medidas/reserva-390.png) |
-| Confirmar reserva | 768 × 1024 | 65,4 % | [reserva-768.png](docs/medidas/reserva-768.png) |
-| Confirmar reserva | 1440 × 900 | 59,4 % | [reserva-1440.png](docs/medidas/reserva-1440.png) |
+| Página | Viewport | `<main>` Fase 3 | `<main>` Fase 4 (con selector de tema) | Captura (Fase 3) |
+| --- | --- | --- | --- | --- |
+| Turnos | 390 × 844 | 83,0 % | 77,6 % | [index-390.png](docs/medidas/index-390.png) |
+| Turnos | 768 × 1024 | 65,4 % | 61,0 % | [index-768.png](docs/medidas/index-768.png) |
+| Turnos | 1440 × 900 | 59,4 % | 59,4 % | [index-1440.png](docs/medidas/index-1440.png) |
+| Confirmar reserva | 390 × 844 | 83,0 % | 74,5 % | [reserva-390.png](docs/medidas/reserva-390.png) |
+| Confirmar reserva | 768 × 1024 | 65,4 % | 61,0 % | [reserva-768.png](docs/medidas/reserva-768.png) |
+| Confirmar reserva | 1440 × 900 | 59,4 % | 59,4 % | [reserva-1440.png](docs/medidas/reserva-1440.png) |
+
+**Fase 4 · el selector de tema en la cabecera.** En móvil y a 768 px no cabe en la fila de la marca y baja a una segunda línea: la cabecera pasa de unos 45 px a 98 px y `<main>` pierde unos 5 puntos. A 1440 px cabe al lado del menú y no cambia nada. Todo sigue entre el 50 % y el 85 %, así que no hizo falta compactarlo (ya usa el paso −1 y poco relleno lateral). Confirmar reserva baja más a 390 px (74,5 %) por otro motivo: con *Ninguno* marcado el aviso de pago ya no se muestra, el contenido termina antes del borde inferior y se ve parte del pie. Restando la franja que tapa la barra inferior (61 px), el valor real a 390 × 844 es 71,3 % en Turnos y 68,2 % en Confirmar reserva.
 
 Las dos páginas dan lo mismo porque en los tres tamaños su contenido llega hasta el borde inferior de la ventana: lo que cambia entre tamaños es solo lo que ocupan la cabecera y los márgenes laterales.
 

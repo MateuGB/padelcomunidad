@@ -18,12 +18,13 @@
   <header class="guia-cabecera contenedor">
     <p><strong>Pádel Las Adelfas</strong> · Guía de estilo</p>
 
-    <!-- Selector de tema sin JavaScript: lo lee :root:has() en tokens/_index.scss -->
-    <fieldset class="selector-tema">
-      <legend>Tema</legend>
-      <label><input type="radio" name="tema" value="sistema" checked> Sistema</label>
-      <label><input type="radio" name="tema" value="claro"> Claro</label>
-      <label><input type="radio" name="tema" value="oscuro"> Oscuro</label>
+    <!-- Selector de tema sin JavaScript: lo lee :root:has() en tokens/_index.scss.
+         Mismo componente .tema que la cabecera de las otras páginas -->
+    <fieldset class="tema">
+      <legend class="tema__titulo">Tema</legend>
+      <label class="tema__opcion"><input type="radio" name="tema" value="sistema" checked> Sistema</label>
+      <label class="tema__opcion"><input type="radio" name="tema" value="claro"> Claro</label>
+      <label class="tema__opcion"><input type="radio" name="tema" value="oscuro"> Oscuro</label>
     </fieldset>
   </header>
 
