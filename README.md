@@ -76,10 +76,46 @@ Las dos páginas dan lo mismo porque en los tres tamaños su contenido llega has
 
 **Nota crítica sobre la barra fija.** A 390 px el script cuenta como visible la franja de `<main>` que queda debajo de la barra inferior (61 px: 44 px de objetivo táctil + 2 × 8 px de relleno + 1 px de borde). Si se resta esa franja, el valor real a 390 × 844 es **76,7 %** en las dos páginas, que sigue dentro del rango. En 768 y 1440 px el menú está en la cabecera y no tapa nada, así que la medida es la real.
 
-## Conflicto de cascada de la Fase 3
+## Conflictos de cascada
+
+### N.º 1 · Margen de los `<li>` del menú (Fase 3)
 
 **Margen de los `<li>` del menú.** La capa `base` separa los elementos de las listas con `li + li { margin-block-start: … }`, especificidad **(0,0,2)**. En el menú inferior esos márgenes descuadran las tres celdas de la rejilla, así que la capa `layout` los anula con `.menu__lista > li { margin: 0; }`, especificidad **(0,1,1)**.
 
 Aquí gana `layout`, pero **no por especificidad**: `@layer reset, tokens, base, layout, components, utilities;` declara `layout` después de `base`, y entre capas gana la última declarada, sea cual sea la especificidad. Aunque la regla de `layout` fuese `li { margin: 0 }` (0,0,1), seguiría ganando a (0,0,2). Por eso no hace falta `!important`.
 
 **Dentro de la misma capa sí decide la especificidad y el orden.** En `_lectura.scss`, desde `lg`, `.lectura > *` (0,1,0) manda a todos los hijos a ocupar las dos columnas, y `.lectura__indice` (0,1,0) lleva el índice a la columna 1. Empatan en capa y en especificidad, así que gana la que aparece después en el CSS compilado: `.lectura__indice`.
+
+### N.º 2 · Módulo condicional de invitados (Fase 4)
+
+**La especificidad, calculada a mano.** Los dos selectores ocultan el aviso cuando está marcado *Ninguno*. Reglas: `:has()` suma lo que lleva su argumento más específico y `:where()` suma cero.
+
+| Término | `.reserva__formulario:has([name="invitados"][value="0"]:checked) .aviso` | `.reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso` |
+| --- | --- | --- |
+| `.reserva__formulario` | (0,1,0) | (0,1,0) |
+| `[name="invitados"]` | (0,1,0) | dentro de `:where()`: (0,0,0) |
+| `[value="0"]` | (0,1,0) | dentro de `:where()`: (0,0,0) |
+| `:checked` | (0,1,0) | dentro de `:where()`: (0,0,0) |
+| `:has(…)` en sí | no suma: vale lo de su argumento, (0,3,0) | no suma: su argumento vale (0,0,0) |
+| `.aviso` | (0,1,0) | (0,1,0) |
+| **Total** | **(0,5,0)** | **(0,2,0)** |
+
+Stylelint rechaza el primero: `selector-max-specificity` está en (0,2,0) y (0,5,0) lo supera. Además, un selector tan específico obligaría a escalar la especificidad en cualquier regla que quisiera cambiarlo después. El segundo hace exactamente lo mismo y se queda en el límite.
+
+**Experimento 1 · la capa.** Moví la regla que oculta el aviso a `layout/_reserva.scss` (`@layer layout`) y marqué *Ninguno*: el aviso **no se ocultó** (`display` calculado: `grid`).
+
+| Selector | Especificidad | Capa | Resultado |
+| --- | --- | --- | --- |
+| `.reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso { display: none }` | (0,2,0) | `layout` | pierde |
+| `.aviso { display: grid }` | (0,1,0) | `components` | **gana** |
+
+`_capas.scss` declara `@layer reset, tokens, base, layout, components, utilities;`: `components` va después de `layout` y entre capas gana la posterior **antes de mirar la especificidad**. Por eso la regla va en `_aviso.scss`, dentro de `components`: allí sí compite por especificidad, (0,2,0) contra (0,1,0), y gana.
+
+**Experimento 2 · el orden.** En `_aviso.scss` puse el bucle `@for` antes de `.reserva__formulario .aviso__total { display: none }` y marqué 2 invitados: el aviso salía con «Importe:» y **ninguna cifra**.
+
+| Selector | Especificidad | Capa | Resultado |
+| --- | --- | --- | --- |
+| `.reserva__formulario:has(:where([name="invitados"][value="2"]:checked)) .aviso__total--2 { display: inline }` | (0,2,0) | `components` | pierde si va antes |
+| `.reserva__formulario .aviso__total { display: none }` | (0,2,0) | `components` | gana si va después |
+
+Misma capa y misma especificidad: decide el **orden del código**, gana la última. Por eso primero se ocultan todos los importes y después el bucle enseña el de la opción marcada.
